@@ -2,6 +2,10 @@ pub(crate) mod dap;
 pub(crate) mod lsp;
 pub(crate) mod syntax;
 pub(crate) mod typed;
+pub(crate) mod vim_patch;
+
+use crate::static_commands_with_default;
+pub use vim_patch::*;
 
 pub use dap::*;
 use futures_util::FutureExt;
@@ -285,6 +289,7 @@ impl MappableCommand {
                 }));
             }
         }
+        VimOps::hook_after_each_command(cx);
     }
 
     pub fn name(&self) -> &str {
@@ -304,6 +309,7 @@ impl MappableCommand {
     }
 
     #[rustfmt::skip]
+    static_commands_with_default!(
     static_commands!(
         no_op, "Do nothing",
         move_char_left, "Move left",
@@ -618,6 +624,7 @@ impl MappableCommand {
         goto_prev_tabstop, "Goto next snippet placeholder",
         rotate_selections_first, "Make the first selection your primary one",
         rotate_selections_last, "Make the last selection your primary one",
+    )
     );
 }
 
